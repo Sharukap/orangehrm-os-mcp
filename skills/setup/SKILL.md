@@ -15,45 +15,38 @@ Look for OrangeHRM tools such as `rest_get_pim_myself` or `mcp_discover_tools` (
 names may carry a server prefix). If they are present, the connection works: call
 `rest_get_pim_myself` to confirm who is signed in and stop here.
 
-## What the user needs from their administrator
+## What the user needs
 
-Two things. The user usually cannot produce either one themselves.
+Only the **MCP URL**: the address of the instance up to and including `/index.php`,
+followed by `/api/mcp`.
 
-1. **The MCP URL.** The address of the instance up to and including `/index.php`,
-   followed by `/api/mcp`.
+| OrangeHRM is at | MCP URL |
+|---|---|
+| `https://hr.example.com/` | `https://hr.example.com/web/index.php/api/mcp` |
+| `https://example.com/hr/` | `https://example.com/hr/web/index.php/api/mcp` |
 
-   | OrangeHRM is at | MCP URL |
-   |---|---|
-   | `https://hr.example.com/` | `https://hr.example.com/web/index.php/api/mcp` |
-   | `https://example.com/hr/` | `https://example.com/hr/web/index.php/api/mcp` |
+The user can read it from their own browser while signed in to OrangeHRM. Do not
+guess a URL.
 
-2. **An OAuth client ID.** OrangeHRM does not register assistants automatically. An
-   administrator creates one client per product under
-   **Admin > Configuration > Register OAuth Client**:
+## What the administrator must have done
 
-   | Field | Value |
-   |---|---|
-   | Name | the product, for example `Claude Code` |
-   | Redirect URI | see the table below, entered exactly |
-   | Confidential | off |
-   | AI assistant | on |
+OrangeHRM Starter 5.10 ships with an OAuth client for each Claude product, so nobody
+registers one. The administrator only has to, under
+**Admin > Configuration > MCP Configuration**:
 
-   | Product | Redirect URI |
-   |---|---|
-   | Claude Code (this plugin) | `http://localhost:38080/callback` |
-   | Claude on the web, desktop and Cowork | `https://claude.ai/api/mcp/auth_callback` |
+1. Turn MCP on.
+2. Allow the user's role.
 
-   A client holds one redirect URI, so each product needs its own client.
+The shipped clients, for reference when something fails:
 
-The administrator must also have MCP switched on under
-**Admin > Configuration > MCP Configuration**, with the user's role allowed.
-
-If the user is not an administrator, give them this list to send on. Do not guess a
-URL or a client ID.
+| Product | Client ID | Redirect URI |
+|---|---|---|
+| Claude Code (this plugin) | `orangehrm_claude_code` | `http://localhost:38080/callback` |
+| Claude on the web, desktop and Cowork | `Orange MCP` | `https://claude.ai/api/mcp/auth_callback` |
 
 ## Claude Code
 
-1. Run `/plugin configure orangehrm-starter` and enter the MCP URL and the client ID.
+1. Run `/plugin configure orangehrm-starter` and enter the MCP URL.
 2. Run `/mcp`, choose the `orangehrm` server and authenticate.
 3. A browser opens on the OrangeHRM sign-in. Sign in as yourself and approve.
 4. Ask "who am I in OrangeHRM?" to confirm.
@@ -68,15 +61,14 @@ custom connector. The instance must be reachable from the public internet.
 1. Individual plans: **Customize > Connectors**. Team and Enterprise: an Owner goes to
    **Organization settings > Connectors**.
 2. Add a custom connector named `OrangeHRM` with the MCP URL.
-3. Leave authentication on OAuth and give the client ID of the client registered with
-   the claude.ai redirect URI.
+3. Leave authentication on OAuth and give the client ID `Orange MCP`.
 4. Connect, sign in to OrangeHRM as yourself, and approve.
 
 ## When sign-in fails
 
 | What the user sees | Cause | Fix |
 |---|---|---|
-| `invalid_client` | The client ID is wrong, the client is disabled, or the redirect URI registered for it does not match this product | Check the client ID and the redirect URI, character for character |
+| `invalid_client` | The shipped client for this product is missing, disabled or was edited, or the instance is older than 5.10 | The administrator checks the client under Register OAuth Client against the table above, character for character |
 | `invalid_scope` | The client is not marked as an AI assistant | The administrator turns on **AI assistant** for that client |
 | `access_denied` | MCP is switched off, or the user's role is not allowed | The administrator checks MCP Configuration |
 | The browser never returns to Claude Code | Port 38080 is in use | Free the port and try again |

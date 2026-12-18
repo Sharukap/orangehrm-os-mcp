@@ -4,7 +4,7 @@
       "type": "http",
       "url": "${user_config.mcp_url}",
       "oauth": {
-        "clientId": "${user_config.client_id}",
+        "clientId": "orangehrm_claude_code",
         "callbackPort": 38080,
         "scopes": "mcp:read"
       }

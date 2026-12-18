@@ -15,9 +15,8 @@ connects Claude Code to the MCP server built into your instance.
 
 ## Requirements
 
-- OrangeHRM Starter 5.10 or later, served over HTTPS, with MCP switched on under
-  **Admin > Configuration > MCP Configuration**.
-- An OAuth client registered for Claude by your OrangeHRM administrator (see below).
+- OrangeHRM Starter 5.10 or later, served over HTTPS.
+- MCP switched on by your OrangeHRM administrator, with your role allowed (see below).
 
 ## Install in Claude Code
 
@@ -26,34 +25,39 @@ connects Claude Code to the MCP server built into your instance.
 /plugin install orangehrm-starter@orangehrm
 ```
 
-Claude Code asks for two values:
-
-| Setting | Value |
-|---|---|
-| OrangeHRM MCP URL | Your instance address up to and including `/index.php`, then `/api/mcp`. Example: `https://hr.example.com/web/index.php/api/mcp` |
-| OAuth client ID | The client ID your administrator gives you |
+Claude Code asks for one value, the **OrangeHRM MCP URL**: your instance address up
+to and including `/index.php`, then `/api/mcp`. Example:
+`https://hr.example.com/web/index.php/api/mcp`
 
 Then run `/mcp`, choose `orangehrm` and sign in to OrangeHRM as yourself. To change
-the values later, run `/plugin configure orangehrm-starter`.
+the URL later, run `/plugin configure orangehrm-starter`. Port 38080 must be free on
+your machine during sign-in.
 
 ## For the OrangeHRM administrator
 
-Register one OAuth client per Claude product under
-**Admin > Configuration > Register OAuth Client**, with **Confidential** off and
-**AI assistant** on.
+OrangeHRM Starter 5.10 ships with an OAuth client for each Claude product, so there
+is nothing to register. You can see them under
+**Admin > Configuration > Register OAuth Client**:
 
-| Product | Redirect URI |
-|---|---|
-| Claude Code | `http://localhost:38080/callback` |
-| Claude on the web, desktop and Cowork | `https://claude.ai/api/mcp/auth_callback` |
+| Product | Client ID | Redirect URI |
+|---|---|---|
+| Claude Code | `orangehrm_claude_code` | `http://localhost:38080/callback` |
+| Claude on the web, desktop and Cowork | `Orange MCP` | `https://claude.ai/api/mcp/auth_callback` |
 
-Give the client ID to the people who will connect. Then choose which roles and which
-tools are allowed on the MCP Configuration screen.
+What you do:
+
+1. Go to **Admin > Configuration > MCP Configuration** and turn MCP on.
+2. Choose which roles may connect an assistant and which tools are allowed.
+3. Give people the MCP URL.
+
+To stop one product, disable its client. Do not change the Claude Code client's ID or
+redirect URI: this plugin has both built in.
 
 ## Claude on the web, desktop and Cowork
 
 The skills load there, but the bundled server entry is used by Claude Code only. Add
-your instance as a custom connector with the same MCP URL, and sign in. The instance
+your instance as a custom connector with the same MCP URL and the client ID
+`Orange MCP`, and sign in. The instance
 must be reachable from the public internet. The `setup` skill walks through it: ask
 Claude "how do I connect OrangeHRM?".
 
