@@ -1,0 +1,17 @@
+{
+  "name": "orangehrm",
+  "owner": {
+    "name": "OrangeHRM"
+  },
+  "metadata": {
+    "description": "Plugins for OrangeHRM"
+  },
+  "plugins": [
+    {
+      "name": "orangehrm-starter",
+      "source": "./",
+      "description": "Ask questions about the HR data in your own OrangeHRM Starter instance: leave, attendance, timesheets and employee details. Read-only.",
+      "category": "productivity"
+    }
+  ]
+}

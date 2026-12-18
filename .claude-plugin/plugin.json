@@ -1,0 +1,39 @@
+{
+  "name": "orangehrm-starter",
+  "displayName": "OrangeHRM Starter",
+  "version": "0.1.0",
+  "description": "Ask questions about the HR data in your own OrangeHRM Starter instance: leave balances and requests, attendance, timesheets and employee details. Read-only. Every answer is limited to what your OrangeHRM account is allowed to see.",
+  "author": {
+    "name": "OrangeHRM",
+    "url": "https://www.orangehrm.com"
+  },
+  "homepage": "https://www.orangehrm.com",
+  "license": "GPL-3.0-or-later",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "orangehrm",
+    "hr",
+    "hrms",
+    "human resources",
+    "leave",
+    "time off",
+    "attendance",
+    "timesheet",
+    "employee directory",
+    "self-hosted"
+  ],
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "OrangeHRM MCP URL",
+      "description": "The MCP endpoint of your OrangeHRM instance. Take the address from your browser up to and including /index.php, then add /api/mcp. Example: https://hr.example.com/web/index.php/api/mcp",
+      "required": true
+    },
+    "client_id": {
+      "type": "string",
+      "title": "OAuth client ID",
+      "description": "The client ID of the OAuth client your OrangeHRM administrator registered for Claude Code (Admin > Configuration > Register OAuth Client), with redirect URI http://localhost:38080/callback",
+      "required": true
+    }
+  }
+}

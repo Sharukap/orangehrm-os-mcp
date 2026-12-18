@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "orangehrm": {
+      "type": "http",
+      "url": "${user_config.mcp_url}",
+      "oauth": {
+        "clientId": "${user_config.client_id}",
+        "callbackPort": 38080,
+        "scopes": "mcp:read"
+      }
+    }
+  }
+}
